@@ -154,10 +154,25 @@ body{
 }
 
 .carrrosel{
+    min-height: 100vh;
     display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    gap: 10px;
-    padding: 10px 0;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 800%; 
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+
+}
+
+.sltrufas{
+    display: flex;
+     
+}
+
+
+.sltrufas img{
+    display: block;
+    max-width: 100%;
 }
