@@ -1,219 +1,533 @@
+
 @charset "UTF-8";
 
-    :root {
-        --cor-primaria: #4B1B06;
-        --cor-secundaria: #EBD2BC;
-        --cor-fundo: #F2E9D8;
-        --borda: 1px solid #4B1B06;
-        --fonte-principal: 'Arial', sans-serif 26px;
-        --fonte-secundaria: 'Arial', sans-serif 16px;
-    }
+/* =================================
+   VARIÁVEIS DE CORES
+================================= */
 
- 
-/*CABEÇALHO*/
+:root {
+    --cor-primaria: #4B1B06;
+    --cor-secundaria: #EBD2BC;
+    --cor-fundo: #F2E9D8;
+    --cor-branca: #FFFFFF;
+
+    --borda: 1px solid #4B1B06;
+
+    --fonte-principal: 26px;
+    --fonte-secundaria: 16px;
+}
+
+
+/* =================================
+   CONFIGURAÇÕES GERAIS
+================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    transition: linear 0.3s;
-    
+}
 
+html {
+    scroll-behavior: smooth;
 }
-body{
-    background-color: #F2E9D8;
-    margin: 100vh;
+
+body {
+    background-color: var(--cor-fundo);
+    font-family: Arial, sans-serif;
+    color: var(--cor-primaria);
 }
+
+
+/* =================================
+   CABEÇALHO
+================================= */
 
 .cabecalho {
     display: flex;
     align-items: center;
-    justify-content: flex-start; 
-    gap: 40px;                   
+    justify-content: space-between;
+    gap: 25px;
+
     padding: 15px 40px;
-    background-color:#EBD2BC;
+
+    background-color: var(--cor-secundaria);
+
+    position: relative;
+    z-index: 100;
 }
 
 .logo {
     width: 100px;
     height: auto;
-    
+    display: block;
 }
 
-/*LINKS RODAPÉ*/
+
+/* =================================
+   MENU
+================================= */
+
 .menu ul {
     list-style: none;
+
     display: flex;
     align-items: center;
-    
+    flex-wrap: wrap;
 }
+
 .menu li {
-     
     padding: 0 15px;
-    border-right: 1px solid #4B1B06; 
+    border-right: var(--borda);
 }
+
 .menu li:last-child {
-    border-right: none; 
+    border-right: none;
 }
+
 .menu a {
     text-decoration: none;
-    color: #4B1B06;
-    font-size: 16px;
-    transition: opacity 0.3s;
+    color: var(--cor-primaria);
+
+    font-size: var(--fonte-secundaria);
     font-weight: bold;
-    cursor: pointer;
+
+    transition: 0.3s;
 }
+
 .menu a:hover {
     opacity: 0.7;
-    color: var(--cor-primaria);
     border-bottom: 2px solid var(--cor-primaria);
-    padding-bottom: 2px;
-    transition: opacity 0.3s;
-   
+    padding-bottom: 5px;
+}
 
-    
-}
-.orcamento a{
+
+/* =================================
+   BOTÃO ORÇAMENTO
+================================= */
+
+.orcamento {
+    display: inline-block;
+
+    background-color: var(--cor-primaria);
     color: var(--cor-secundaria);
-}
-.orcamento{
-    border-radius: 14px;
-    padding: 15px;
-    border: none;
-    background-color:  #4B1B06;
-}
-.orcamento a:hover{
-    color:#EBD2BC;
+
     text-decoration: none;
     font-weight: bold;
-    transition: opacity 0.3s;
+
+    padding: 15px;
+    border-radius: 14px;
+
+    transition: 0.3s;
 }
-.orcamento a:hover {
-    opacity: 0.7;
-    color: var(--cor-secundaria);
-    border-bottom: 2px solid var(--cor-secundaria);
-    padding-bottom: 2px;
+
+.orcamento:hover {
+    background-color: #713414;
+    transform: scale(1.05);
 }
-/*USER*/
+
+
+/* =================================
+   USUÁRIO
+================================= */
+
 .usuario-canto {
-    position: fixed;
-    top: 38px;        
-    right: 95px;     
-    z-index: 1000;
+    display: block;
 }
 
 .usuario-canto img {
-    width: 70px;      
+    width: 45px;
     height: auto;
+    display: block;
 }
-/*CARRINHO*/
-.carrinho-canto{
-    position: fixed;
-    top: 24px;
-    right: 35px;
-    z-index:1000;
-    margin: 1rem;
+
+
+/* =================================
+   CARRINHO
+================================= */
+
+.carrinho-canto {
+    display: block;
+    cursor: pointer;
 }
-.carrinho-canto img{
+
+.carrinho-canto img {
     width: 40px;
     height: 40px;
-  
+    object-fit: contain;
 }
-.aba-carrinho{
+
+
+/* GAVETA DO CARRINHO */
+
+.aba-carrinho {
     position: fixed;
+
     top: 0;
     right: -350px;
+
     width: 320px;
-    height: 100Vh;
+    height: 100vh;
+
     background-color: var(--cor-secundaria);
-    color:  var(--cor-primaria);
+    color: var(--cor-primaria);
+
     border-left: 2px solid var(--cor-primaria);
+
     padding: 25px;
+
     box-shadow: -4px 0 15px rgba(0, 0, 0, 0.2);
+
     transition: right 0.3s ease;
+
     z-index: 2000;
+
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
+
 .aba-carrinho.aberto {
     right: 0;
 }
+
+#conteudo-carrinho {
+    overflow-y: auto;
+    flex: 1;
+}
+
 .aba-carrinho h3 {
-    border-bottom: 1px solid #4B1B06;
+    border-bottom: var(--borda);
     padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+#lista-carrinho {
+    margin: 15px 0;
+}
+
+#total-carrinho {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
 }
 
 .aba-carrinho button {
-    background-color: #4B1B06;
-    color: #F5DBC4;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branca);
+
     border: none;
-    padding: 10px;
+    padding: 12px;
+
     border-radius: 8px;
+
     font-weight: bold;
-   cursor: pointer;
+    cursor: pointer;
+
+    width: 100%;
+    margin-top: 10px;
 }
+
+.aba-carrinho button:hover {
+    background-color: #713414;
+}
+
+#pedido-confirmado {
+    display: none;
+    text-align: center;
+    margin: auto 0;
+}
+
+#pedido-confirmado h3 {
+    color: #2e7d32;
+    border: none;
+}
+
+.fechar-carrinho {
+    background-color: #8c4a2b !important;
+}
+
+
+/* =================================
+   CARROSSEL
+================================= */
 
 .carrossel {
     position: relative;
+
     width: 100%;
-    height: auto;
+
     overflow: hidden;
 }
 
 .sltrufas {
     width: 100%;
-    height: auto;
 }
 
 .sltrufas img {
-    display: block;
+    display: none;
+
     width: 100%;
-    height: auto;
-    object-fit: contain;
+    height: 450px;
+
+    object-fit: cover;
 }
 
 
-.button {
+/* BOTÕES DO CARROSSEL */
+
+.esquerda,
+.direita {
     position: absolute;
+
     top: 50%;
     transform: translateY(-50%);
-    
+
+    background-color: rgba(75, 27, 6, 0.75);
+    color: white;
+
+    border: none;
+
+    padding: 15px;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    border-radius: 8px;
+
+    transition: 0.3s;
 }
 
 .esquerda {
-    left: 10px;
+    left: 15px;
 }
+
 .direita {
-    right: 10px;
+    right: 15px;
+}
+
+.esquerda:hover,
+.direita:hover {
+    background-color: var(--cor-primaria);
 }
 
 
+/* =================================
+   APRESENTAÇÃO
+================================= */
+
+.apresentacao {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.apresentacao h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.apresentacao h2 {
+    font-size: var(--fonte-principal);
+    margin-bottom: 20px;
+}
+
+.apresentacao p {
+    font-size: var(--fonte-secundaria);
+    margin: 12px 0;
+}
+
+.botao-pedido {
+    display: inline-block;
+
+    margin-top: 20px;
+
+    background-color: var(--cor-primaria);
+    color: var(--cor-branca);
+
+    padding: 15px 25px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.botao-pedido:hover {
+    background-color: #713414;
+    transform: scale(1.05);
+}
 
 
+/* =================================
+   PRODUTOS
+================================= */
 
-footer{
-    background-color: whitesmoke;
+.produtos {
+    text-align: center;
+    padding: 60px 20px;
+
+    background-color: var(--cor-secundaria);
+}
+
+.produtos h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.produtos p {
+    font-size: var(--fonte-secundaria);
+}
+
+
+/* =================================
+   CONTATO
+================================= */
+
+.contato {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.contato h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.contato p {
+    margin-bottom: 20px;
+}
+
+.contato a {
+    display: inline-block;
+
+    background-color: var(--cor-primaria);
+    color: var(--cor-branca);
+
+    padding: 15px 25px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/* =================================
+   RODAPÉ
+================================= */
+
+footer {
+    background-color: var(--cor-secundaria);
+
     margin: 0;
-    padding: 10px;
+    padding: 25px;
 
+    text-align: center;
 }
-footer h3{
-    color: #4B1B06;
-    font-family: Arial, Helvetica, sans-serif;
+
+footer h3 {
+    color: var(--cor-primaria);
     padding: 8px;
 }
-footer a{
+
+footer a {
     text-decoration: none;
-    color: #4B1B06;
-    
+    color: var(--cor-primaria);
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+.direitos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+
+    padding: 10px;
+}
+
+footer p {
+    color: var(--cor-primaria);
+    padding: 10px;
+}
+
+
+/* =================================
+   RESPONSIVIDADE
+================================= */
+
+@media (max-width: 900px) {
+
+    .cabecalho {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .menu ul {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .menu li {
+        border: none;
+        padding: 5px;
+    }
 
 }
-footer a:hover{
-    text-decoration: underline;
-    
-}
-footer p{
-    color: #4B1B06;
-    padding: 6px;
-    font-family: Arial, Helvetica, sans-serif;
+
+@media (max-width: 600px) {
+
+    .logo {
+        width: 80px;
+    }
+
+    .cabecalho {
+        gap: 15px;
+    }
+
+    .menu ul {
+        gap: 10px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+    .orcamento {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .sltrufas img {
+        height: 250px;
+    }
+
+    .esquerda,
+    .direita {
+        padding: 10px;
+        font-size: 18px;
+    }
+
+    .apresentacao h1 {
+        font-size: 28px;
+    }
+
+    .apresentacao h2 {
+        font-size: 21px;
+    }
+
+    .aba-carrinho {
+        width: 85%;
+    }
+
+    .usuario-canto img {
+        width: 35px;
+    }
+
 }

@@ -1,130 +1,281 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="doce imperial" content="width=device-width, initial-scale=1.0">
-    <title>DOCE IMPERIAL</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doce Imperial</title>
+
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cloudflare.com">
-    <link rel="shortcut icon" href="imagens/Monograma D-L Dourado com Coroa.png" type="image/x-icon">
+
+    <link rel="shortcut icon"
+        href="imagens/Monograma D-L Dourado com Coroa.png"
+        type="image/x-icon">
 </head>
+
 <body>
-    <header class="cabecalho">   
-        <img src="imagens/Monograma D-L Dourado com Coroa.png" alt="Logo DL" class="logo">
 
-       
-    <nav class="menu">
-        <ul>
-            <li><a href="#trufas">Trufas</a></li>
-            <li><a href="#brigadeiro">Brigadeiro</a></li>
-            <li><a href="#contato">Contato</a></li>
-            <li><a href="#pegue-e-monte">Luz e Encanto</a></li>
-        </ul>
-    </nav>
-    <!--BOTÃO ORÇAMENTO-->
-        <button class="orcamento">
-            <a href="https://wa.me/c/557399753357" target="_blank">Faça seu orçamento</a>
-        </button>
-        <!--CAIXA DE PESQUISA-->
-        <!--ICONE USUÁRIO-->
-       <div class="usuario-topo">
-       <a href="login.html" class="usuario-canto" title="Entrar na conta">
-        <img src="imagens/user.png" alt="Usuário">
-       </a>
-       <!--CARINHO-->
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+
+        <!-- LOGO -->
+        <a href="index.html">
+            <img
+                src="imagens/Monograma D-L Dourado com Coroa.png"
+                alt="Logo Doce Imperial"
+                class="logo">
+        </a>
+
+        <!-- MENU -->
+        <nav class="menu">
+            <ul>
+                <li><a href="#trufas">Trufas</a></li>
+                <li><a href="#brigadeiro">Brigadeiros</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><a href="#pegue-e-monte">Luz e Encanto</a></li>
+            </ul>
+        </nav>
+
+        <!-- BOTÃO ORÇAMENTO -->
+        <a
+            href="https://wa.me/c/557399753357"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="orcamento">
+            Faça seu orçamento
+        </a>
+
+        <!-- USUÁRIO -->
+        <div class="usuario-topo">
+            <a href="login.html"
+                class="usuario-canto"
+                title="Entrar na conta">
+
+                <img src="imagens/user.png" alt="Usuário">
+
+            </a>
         </div>
-        <div class="carrinho-aberto">
-    <a href="javascript:void(0)" onclick="abrirCarrinho()" class="carrinho-canto">
-        <img src="imagens/carrinho.png" alt="carrinho">
-    </a>
 
-    <!--GAVETA CARRINHO-->
-    <div id="aba-carrinho" class="aba-carrinho">
-        
-        <!-- 1. Lista de compras e botão finalizar -->
-        <div id="conteudo-carrinho" style="overflow-y: auto; flex: 1;">
-            <h3>Seu Carrinho</h3>
-            
-            <!-- O JavaScript vai escrever os doces aqui dentro -->
-            <div id="lista-carrinho" style="margin: 15px 0;">
-                <p>Nenhum item adicionado ainda.</p>
+        <!-- CARRINHO -->
+        <div class="carrinho-aberto">
+
+            <a href="javascript:void(0)"
+                onclick="abrirCarrinho()"
+                class="carrinho-canto">
+
+                <img src="imagens/carrinho.png" alt="Carrinho">
+
+            </a>
+
+            <!-- GAVETA DO CARRINHO -->
+            <div id="aba-carrinho" class="aba-carrinho">
+
+                <div id="conteudo-carrinho">
+
+                    <h3>Seu Carrinho</h3>
+
+                    <div id="lista-carrinho">
+                        <p>Nenhum item adicionado ainda.</p>
+                    </div>
+
+                    <p id="total-carrinho">
+                        Total: R$ 0,00
+                    </p>
+
+                    <button type="button" onclick="finalizarCompra()">
+                        Finalizar Compra
+                    </button>
+
+                </div>
+
+                <!-- CONFIRMAÇÃO -->
+                <div id="pedido-confirmado">
+
+                    <h3>Compra Realizada!</h3>
+
+                    <p id="resumo-final"></p>
+
+                    <button type="button" onclick="novoPedido()">
+                        Continuar Comprando
+                    </button>
+
+                </div>
+
+                <!-- FECHAR -->
+                <button
+                    type="button"
+                    class="fechar-carrinho"
+                    onclick="fecharCarrinho()">
+
+                    Fechar
+
+                </button>
+
             </div>
 
-            <!-- O JavaScript vai somar o valor aqui -->
-            <p id="total-carrinho" style="font-weight: bold; font-size: 1.1rem; margin-bottom: 20px;">
-                Total: R$ 0,00
+        </div>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="sessao">
+
+        <!-- CARROSSEL -->
+        <section class="carrossel" id="trufas">
+
+            <div class="sltrufas">
+
+                <img
+                    src="imagens/Trufas Gourmet.png"
+                    alt="Trufas Gourmet">
+
+                <img
+                    src="imagens/doces.png"
+                    alt="Doces Gourmet">
+
+                <img
+                    src="imagens/doces 2.png"
+                    alt="Variedade de doces">
+
+            </div>
+
+            <!-- BOTÃO ANTERIOR -->
+            <button
+                type="button"
+                class="esquerda"
+                onclick="mudarSlide(-1)"
+                aria-label="Imagem anterior">
+
+                &#10094;
+
+            </button>
+
+            <!-- BOTÃO PRÓXIMO -->
+            <button
+                type="button"
+                class="direita"
+                onclick="mudarSlide(1)"
+                aria-label="Próxima imagem">
+
+                &#10095;
+
+            </button>
+
+        </section>
+
+
+        <!-- APRESENTAÇÃO -->
+        <section class="apresentacao">
+
+            <h1>Doce Imperial</h1>
+
+            <h2>Trufas e Brigadeiros Gourmet</h2>
+
+            <p>
+                Trabalhamos com encomendas e entregas.
             </p>
 
-            <button type="button" onclick="finalizarCompra()" style="width: 100%;">
-                Finalizar Compra
-            </button>
-        </div>
+            <p>
+                Faça seu pedido pelo WhatsApp e Instagram.
+            </p>
 
-        <!-- 2. Mensagem que aparece depois de clicar em Finalizar Compra -->
-        <div id="pedido-confirmado" style="display: none; text-align: center; margin: auto 0;">
-            <h3 style="border: none; color: #2e7d32;">Compra Realizada!</h3>
-            <p id="resumo-final" style="margin: 15px 0; font-size: 0.95rem;"></p>
-            <button type="button" onclick="novoPedido()" style="width: 100%;">
-                Continuar Comprando
-            </button>
-        </div>
+            <p>
+                Também trabalhamos com decorações de festas!
+            </p>
 
-        <!-- 3. Botão Fechar -->
-        <button type="button" onclick="fecharCarrinho()" style="margin-top: 15px; background-color: #8c4a2b; width: 100%;">
-            Fechar
-        </button>
+            <a
+                href="https://wa.me/c/557399753357"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="botao-pedido">
 
-    </div>
+                Faça seu orçamento
 
-    
-</header>  
+            </a>
 
-      <main class="sessao"></main>
-      
-            
-            
-            <div class="carrossel">
-                <!--MEU CARRO NÃO TEM PORTA LUVAS
-                TEM PORTA CALCINHA
-                DE XERECA Coroa
-                XERECA NOVINHA
-                QUE FODE NO-->
-               <div class = "sltrufas">
-                  <!--img coloca aqui-->
-                <img src="imagens/Trufas Gourmet.png" alt="trufas">
-                <img src="imagens/doces.png" alt="doces">
-                <img src="imagens/doces 2.png" alt="doces 2">      
-               
-                <!--img src="imagens/AVISA QUE O MILER TA DE VOLTA QUERENDO" alt="PARECE ATE QUE EU TO COM IMÃ 
-                DEPOIS QUE EU LANCEI BRINQUEDO NOVO"-->
-                
-            <button class="esquerda">&#10094;</button>
-            <button class="direita">&#10095;</button>
+        </section>
 
-            <h2>Trufas e Brigadeiros Gourmet</h2>  
-            <h2>Trabalhamos com encomendas e entregas</h2>
-            <h2>Faça seu pedido pelo WhatsApp e Instagram</h2>
-            <h2>Trabalhamos com Decoraçaos de Festas</h2>
-            <h2>faça o orçamento</h2>
+
+        <!-- SEÇÃO BRIGADEIROS -->
+        <section class="produtos" id="brigadeiro">
+
+            <h2>Nossos Brigadeiros</h2>
+
+            <p>
+                Delícias preparadas especialmente para você.
+            </p>
+
+        </section>
+
+
+        <!-- SEÇÃO LUZ E ENCANTO -->
+        <section class="produtos" id="pegue-e-monte">
+
+            <h2>Luz e Encanto</h2>
+
+            <p>
+                Decorações especiais para tornar sua comemoração inesquecível.
+            </p>
+
+        </section>
+
+
+        <!-- CONTATO -->
+        <section class="contato" id="contato">
+
+            <h2>Entre em contato</h2>
+
+            <p>
+                Faça sua encomenda e conheça nossos produtos!
+            </p>
+
+            <a
+                href="https://wa.me/c/557399753357"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                Fale conosco pelo WhatsApp
+
+            </a>
+
+        </section>
+
     </main>
+
+
+    <!-- RODAPÉ -->
     <footer>
-      <div class="privacidade">
-          <h3>Privacidade e Informações</h1>
-      </div>
-      
-        <div class="direitos">
-            <a href="#">Política de Privacidade</a>
-            <a href="#">Termos de Uso</a>
-            <a href="#">Contato</a>
+
+        <div class="privacidade">
+
+            <h3>Privacidade e Informações</h3>
+
         </div>
 
-      <p class="direitos">
-            &copy; 2026 Doce imperial. Todos os direitos reservados.
+        <div class="direitos">
+
+            <a href="#">Política de Privacidade</a>
+
+            <a href="#">Termos de Uso</a>
+
+            <a href="#contato">Contato</a>
+
+        </div>
+
+        <p class="direitos">
+            &copy; 2026 Doce Imperial.
+            Todos os direitos reservados.
         </p>
+
     </footer>
+
+
+    <!-- JAVASCRIPT -->
     <script src="carrinho.js"></script>
+
 </body>
 
 </html>
-<!--vanessa boquinha de veludo esta na sua espera a 15km-->
-<!--ALBION ONLINE E UM MMO RPG-->
