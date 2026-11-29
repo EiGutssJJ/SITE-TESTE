@@ -2,23 +2,61 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="user | doce imperial" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Doce Imperial</title>
     <link rel="shortcut icon" href="imagens/Monograma D-L Dourado com Coroa.png" type="image/x-icon">
     <link rel="stylesheet" href="login.css">
 </head>
 <body>
      <div>
-        <h1>Login</h1>
-        <input type="text" placeholder="Nome" id="login">
-        
-        <input type="text" placeholder="Senha" id="login">
-        
-        <button id="botao">Login</button>
+        <!-- 1. TELA DE LOGIN -->
+        <section id="tela-login" class="tela-ativa">
+            <h1>Login</h1>
+            <input type="text" placeholder="Nome" id="login">
+            <input type="password" placeholder="Senha" id="login">
+            <button id="botao">Login</button>
+            
+            <p class="links">
+                <a href="#" onclick="mudarTela('tela-senha')">Esqueci minha senha</a>
+                <a href="#" onclick="mudarTela('tela-cadastro')">Criar conta</a>
+            </p>
+        </section>
+
+        <!-- 2. TELA DE CRIAR CONTA -->
+        <section id="tela-cadastro" class="tela-oculta">
+            <h1>Criar Conta</h1>
+            <input type="text" placeholder="Nome completo" id="login">
+            <input type="email" placeholder="E-mail" id="login">
+            <input type="password" placeholder="Crie uma senha" id="login">
+            <button id="botao">Cadastrar</button>
+
+            <p class="links">
+                <a href="#" onclick="mudarTela('tela-login')">Já tem conta? Fazer login</a>
+            </p>
+        </section>
+
+        <!-- 3. TELA DE ESQUECI MINHA SENHA -->
+        <section id="tela-senha" class="tela-oculta">
+            <h1>Recuperar Senha</h1>
+            <input type="email" placeholder="Digite seu e-mail" id="login">
+            <button id="botao">Enviar</button>
+
+            <p class="links">
+                <a href="#" onclick="mudarTela('tela-login')">Voltar para o Login</a>
+            </p>
+        </section>
      </div>
-     <div class="link-ajuda">
-        <a href="recuperar-senha.html">Esqueci minha senha</a>
-        
-     </div>
+
+     <script>
+        function mudarTela(telaEscolhida) {
+            // Esconde todas as telas
+            document.getElementById('tela-login').className = 'tela-oculta';
+            document.getElementById('tela-cadastro').className = 'tela-oculta';
+            document.getElementById('tela-senha').className = 'tela-oculta';
+
+            // Mostra apenas a escolhida
+            document.getElementById(telaEscolhida).className = 'tela-ativa';
+        }
+     </script>
 </body>
 </html>

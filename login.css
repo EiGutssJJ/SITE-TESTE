@@ -44,3 +44,36 @@
     border: none;
     border-radius:9px
   }
+  /* Mantém o alinhamento interno igual ao da sua div */
+.tela-ativa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+}
+
+/* Esconde as outras telas */
+.tela-oculta {
+    display: none;
+}
+
+/* Estilo dos links abaixo do botão */
+.links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.links a {
+    color: #4a2511;
+    font-size: 14px;
+    text-decoration: none;
+    font-family: sans-serif;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
