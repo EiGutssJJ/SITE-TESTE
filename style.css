@@ -156,14 +156,18 @@ body{
     font-weight: bold;
    cursor: pointer;
 }
+
 /*CARROSSEL DE IMAGENS*/
 .container {
     max-width: 400px;
-
+    overflow: hidden;
+    
 }
-
+/*SARRA SARRA NAS BANDIDAS*/
 .sltrufas {
     display: flex;
+    width: 100px;
+    height: auto;
     
 }
 
