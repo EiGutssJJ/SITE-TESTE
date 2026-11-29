@@ -153,26 +153,67 @@ body{
    cursor: pointer;
 }
 
-.carrrosel{
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    max-width: 800%; 
+.carrossel {
+    position: relative;
+    width: 100%;
+    height: auto;
     overflow: hidden;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
-    border-radius: 10px;
-
 }
 
-.sltrufas{
-    display: flex;
-     
+.sltrufas {
+    width: 100%;
+    height: auto;
 }
 
-
-.sltrufas img{
+.sltrufas img {
     display: block;
-    max-width: 100%;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+
+.button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    
+}
+
+.esquerda {
+    left: 10px;
+}
+.direita {
+    right: 10px;
+}
+
+
+
+
+
+footer{
+    background-color: whitesmoke;
+    margin: 0;
+    padding: 10px;
+
+}
+footer h3{
+    color: #4B1B06;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 8px;
+}
+footer a{
+    text-decoration: none;
+    color: #4B1B06;
+    
+
+}
+footer a:hover{
+    text-decoration: underline;
+    
+}
+footer p{
+    color: #4B1B06;
+    padding: 6px;
+    font-family: Arial, Helvetica, sans-serif;
 }
