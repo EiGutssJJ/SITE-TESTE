@@ -21,10 +21,7 @@
 }
 body{
     background-color: #F2E9D8;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
+   
 
 }
 
@@ -156,3 +153,4 @@ body{
     font-weight: bold;
    cursor: pointer;
 }
+
