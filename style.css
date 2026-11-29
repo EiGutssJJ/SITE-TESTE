@@ -20,7 +20,12 @@
 
 }
 body{
-    background-color: #F2E9D8
+    background-color: #F2E9D8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+
 }
 
 .cabecalho {
@@ -153,16 +158,10 @@ body{
 }
 /*CARROSSEL DE IMAGENS*/
 .carrosel {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-.carrosel img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    max-width: 800px;
 
 }
+
+
+
+

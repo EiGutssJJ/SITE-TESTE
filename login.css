@@ -8,6 +8,35 @@
         --fonte-principal: 'Arial', sans-serif 26px;
         --fonte-secundaria: 'Arial', sans-serif 16px;
     }
-   *{
-    background-color: #F2E9D8;
-   }
+  body{
+    background-color: #4B1B06;
+  }
+  div h1{
+    font-weight: bolder;
+    font-size: 30px;
+    padding: 20px;
+    text-align: center;
+  }
+  div{
+    background-color: #EBD2BC;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 35px;
+    border-radius: 9px;
+    
+  }
+  #login{
+    display: block;
+    margin-bottom: 12px;
+    padding: 8px;
+  }
+  #botao{
+    padding: 15px;
+    background-color: #4B1B06;
+    color: #F2E9D8;
+    width: 100%;
+    border: none;
+    border-radius:9px
+  }
